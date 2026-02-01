@@ -5,7 +5,7 @@ fava:
     fava main.beancount
 
 identify:
-    bean-identify main.import ~/Downloads
+    python3 main.py identify ~/Downloads/
 
 alias fmt := format
 format:
@@ -13,14 +13,17 @@ format:
 
 alias cp := copy
 copy:
-    cp $(bean-identify main.import ~/Downloads/ | grep -B 1 "Importer:" | grep -oP '(?<=\*\*\*\* ).*') ./documents
+    cp $(python3 main.py identify ~/Downloads/ | grep -oP '^\* \K/home/\S+(?= \.\.\. OK)') ./documents
 
 alias mv := move
 move:
-    mv $(bean-identify main.import ~/Downloads/ | grep -B 1 "Importer:" | grep -oP '(?<=\*\*\*\* ).*') ./documents
+    mv $(python3 main.py identify ~/Downloads/ | grep -oP '^\* \K/home/\S+(?= \.\.\. OK)') ./documents
+
+test:
+    python3 main.py identify ~/Downloads/ | grep -oP '^\* \K/home/\S+(?= \.\.\. OK)'
 
 extract:
-    bean-extract -f main.beancount -e main.beancount main.import ~/Downloads > tmp.beancount
+    python3 main.py extract ~/Downloads/ -e main.beancount > tmp.beancount
 
 append:
     head -n -1 tmp.beancount  >> main.beancount
