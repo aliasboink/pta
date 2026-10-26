@@ -52,7 +52,7 @@ class Importer(Importer):
                 desc = row["Descriere"]
                 debit = amount.Amount(D(row["Debit"]), self.currency)
                 credit = amount.Amount(D(row["Credit"]), self.currency)
-                link = row["Referinta tranzactiei"]
+                link = row["Referin?a tranzac?iei"]
 
                 # If credit is 0, it means it's a DEBIT (outflow) transaction.
                 if credit == amount.Amount(D(0), self.currency):
